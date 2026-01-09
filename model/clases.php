@@ -8,14 +8,14 @@ class Clases extends Conexion{
 
 
     public function mostrarClases($id){
-        $stmt = $this->db->prepare("SELECT * FROM clases WHERE id = ?");
+        $stmt = $this->db->prepare("SELECT * FROM Clases WHERE id = ?");
         $stmt->execute([$id]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
         return $result;
     }
 
     public function nombreClases(){
-        $stmt = $this->db->prepare("SELECT nombre FROM Clases");
+        $stmt = $this->db->prepare("SELECT * FROM Clases");
         $stmt->execute();
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $result;
@@ -30,7 +30,11 @@ class Clases extends Conexion{
     }
 
     public function mostrarBanner($id){
-        $stmt = $this->db->prepare("SELECT url FROM banner WHERE id = ?");
+        $stmt = $this->db->prepare("SELECT Clases.nombre AS nombre_clase, url.url AS nombre_archivo 
+                FROM Clases
+                INNER JOIN circulos ON Clases.id = circulos.id_clase
+                INNER JOIN url ON circulos.id_url = url.id
+                WHERE Clases.id = ?");
         $stmt->execute([$id]);
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
         return $result;

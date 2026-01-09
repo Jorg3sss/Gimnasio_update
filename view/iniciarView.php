@@ -12,17 +12,23 @@
     <div class="instruccion">
         <label>Introduce tus credenciales para continuar</label>
     </div>
+    <div class="error" id="error"></div>
     <div class="formulario">
-        <form action="">
+        <form id="Inicio">
             <div class="Correo">
                 <label>Correo</label>
-                <input type="email" name="correo" required>
+                <input type="email" name="correo" id="correo" required>
             </div>
             <div class="Contraseña">
                 <label>Contraseña</label>
-                <input type="text" name="contra" required>
+                <input type="text" name="contra" id="contra" required>
+            </div>
+            <div class="subir">
+                <input type="submit">
             </div>
         </form>
     </div>
+
+    <script src="../assets/Js/login.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 <?php
+session_start();
+ob_start();
 require_once(__DIR__ ."/../model/index.php");
 header("Content-type: application/json");
 
@@ -11,12 +13,13 @@ try {
 
     if($_SERVER["REQUEST_METHOD"] === "POST") {
         $correo = $_POST["correo"] ?? "";
-    $tel = $_POST["telefono"] ?? "";
+        $tel = $_POST["telefono"] ?? "";
 
     $correoError = $usuarios->correoExiste($correo);
 
     if ($correoError) {
         $response["message"] = $correoError;
+        ob_clean();
         echo json_encode($response);
         exit();
     }
@@ -25,6 +28,7 @@ try {
         
     if ($telefonoError) {
             $response["message"] = $telefonoError;
+            ob_clean();
             echo json_encode($response);
             exit();
         }
@@ -34,11 +38,17 @@ try {
     $apellidoM = $_POST["apellidoM"] ?? "";
     $contra = $_POST["contra"] ?? "";
 
+    $contra = password_hash($contra, PASSWORD_DEFAULT);
+
     $insertarUsuario = $usuarios->crearUsuario($nombre, $apellidoP, $apellidoM, $tel, $correo, $contra);
 
     if ($insertarUsuario) {
+        session_regenerate_id(true);
+        $_SESSION["user_id"] = $insertarUsuario;
+        $_SESSION["online"] = true;
+
         $response["success"] = true;
-        $response["message"] = $insertarUsuario;
+        $response["message"] = "Usuario registrado exitosamente";
     }
     }
 
@@ -46,7 +56,7 @@ try {
     // Aquí capturamos el error de conexión o cualquier otro y lo enviamos como JSON
     $response["message"] = "Error del servidor: " . $e->getMessage();
 }
-
+ob_clean();
 echo json_encode($response);
 ?>
 

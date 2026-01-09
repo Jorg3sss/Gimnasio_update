@@ -10,7 +10,7 @@ class Controller{
     public function index(){
         try{
             $clasesModel = $this->model->getModel("clases");
-            $data = $clasesModel->mostrarCirculo();
+            $data = $clasesModel->nombreClases();
             require_once(__DIR__ ."/../view/view.php");
         }
         catch(Exception $e){
@@ -22,6 +22,6 @@ class Controller{
         }
         
     }
-    //TODO: Hacer el llamado a las funciones del modelo
+
 }
 ?>

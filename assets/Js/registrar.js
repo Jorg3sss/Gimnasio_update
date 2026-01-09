@@ -25,13 +25,12 @@ function enviarDatos(){
     let error = "";
 
     for(const valor of obligatorios){
-        if(valor === ""){
+        if(valor == ""){
             valido = false;
             error = "Por favor completa todos los campos"
             break;
         }
     }
-
 
     if(!valido){
         errores.textContent = error;
